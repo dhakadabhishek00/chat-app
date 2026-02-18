@@ -5,8 +5,11 @@ import express from "express";
 import authroutes from "./routes/auth.route.js";
 import path from "path"
 import messageroutes from "./routes/message.route.js";
+import {connectDB} from './lib/db.js'
 dotenv.config()
 const app=express();
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 const __dirname=path.resolve();
 const PORT=process.env.PORT;
 
@@ -25,4 +28,5 @@ if(process.env.NODE_ENV==="production"){
 
 app.listen(PORT,()=>{
      console.log(PORT);
+     connectDB();
 })
