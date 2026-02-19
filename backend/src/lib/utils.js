@@ -1,8 +1,8 @@
 import jwt from "jsonwebtoken"
 
-
+import { ENV } from "../lib/env.js";
 export const generateToken=(userId,res)=>{
-       const {jwt_SECRET,NODE_ENV}=process.env;
+       const {jwt_SECRET,NODE_ENV}=ENV;
        const token=jwt.sign({userId},
         jwt_SECRET,{expiresIn:"7d"});
 
