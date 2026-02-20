@@ -7,12 +7,13 @@ import path from "path"
 import messageroutes from "./routes/message.route.js";
 import {connectDB} from './lib/db.js'
 import { ENV } from "./lib/env.js";
+import cookieParser from "cookie-parser"
 const app=express();
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 const __dirname=path.resolve();
 const PORT=ENV.PORT;
-
+app.use(cookieParser());
 
 app.use("/api/auth",authroutes);
 app.use("/api/message",messageroutes);
