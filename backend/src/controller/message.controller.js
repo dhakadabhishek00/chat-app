@@ -16,9 +16,7 @@ export const getAllContacts=async(req,res)=>{
        }
 }
 
-export const getChatPartner=async(req,res)=>{
-     
-}
+
 
 export const getMessagesByUserId=async(req,res)=>{
     try {
@@ -63,4 +61,29 @@ export const sendMessage= async(req,res)=>{
               console.error("Error in get all COntats",error.message);
           res.status(500).json({Message:"Inernal server Error"});
        }
+}
+
+export const getChatPartner=async(req,res)=>{
+       try {
+           const loggedInUserId=req.user._id;
+
+
+
+           const message=await Message.find({
+               $or:[{senderId:loggedInUserId},{receiverId:loggedInUserId}],
+           });
+           const chatPartenerIds=[
+            ...new Set(
+                message.map((msg)=>
+             msg.senderId.toString()===loggedInUserId.toString()? msg.receiverId.toString():msg.senderId.toString()
+            ) 
+           ),
+        ];
+        const chatParteners=await User.find({_id:{$in:chatPartenerIds}}).select("-password")
+        res.status(200).json(chatParteners);
+       } catch (error) {
+                 
+          console.error("Error in get all COntats",error.message);
+          res.status(500).json({Message:"Inernal server Error"});
+       }    
 }
